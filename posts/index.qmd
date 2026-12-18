@@ -1,0 +1,14 @@
+---
+title: "Posts"
+page-layout: full
+listing:
+  contents: "*/*.qmd"
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: [date, title]
+  filter-ui: true
+  fields: [date, title, categories]
+---
+
+Every post from **Igor Kan**. Original publication: [https://igorkan.substack.com](https://igorkan.substack.com).

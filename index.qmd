@@ -1,0 +1,35 @@
+---
+title: "Igor Kan"
+subtitle: "Math, physics, statistics, AI, and the craft of technical writing"
+page-layout: full
+listing:
+  contents: "posts/*/index.qmd"
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: [date, title]
+  filter-ui: true
+  fields: [date, title, categories]
+---
+
+::: {.hero-banner}
+# Igor Kan
+### Math, physics, statistics, AI, and the craft of technical writing
+:::
+
+::: {.callout-note}
+## About this archive
+This site mirrors the Substack publication [Igor Kan](https://igorkan.substack.com) and publishes each post in Quarto format, preserving the original essay and adding expanded material—code, equations, tables, and worked examples—that did not fit the newsletter format.
+:::
+
+## About
+
+The primary publication: mathematics, physics, statistics and AI, with side roads into philosophy, ancient Near East literature, and history. It also collects practical technical-writing and language-learning workflows.
+
+## What you will find
+
+- Mathematics, physics & statistics
+- AI & agentic systems
+- Technical writing workflows
+- Philosophy, history & ancient literature
+- Language learning

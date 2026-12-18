@@ -1,0 +1,221 @@
+---
+title: "My 2026 Substack Template"
+subtitle: "Math, physics, statistics, AI, and the craft of technical writing"
+description: "Quote Author"
+author: "Igor Kan"
+date: "2026-02-07"
+categories: ["Igor Kan"]
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+::: {.callout-note}
+## Originally published on Substack
+This is the Quarto edition of ["My 2026 Substack Template"](https://igorkan.substack.com/p/my-2026-substack-template), first published 2026-02-07 on [Igor Kan](https://igorkan.substack.com). It preserves the original essay and adds expanded material—code, equations, tables, and worked examples—that did not fit the newsletter format.
+:::
+
+
+## What this template is
+
+The original Substack post was a deliberately minimal skeleton: a pull quote,
+an author line, two placeholder `H2` headings, and a revision-history block.
+
+```text
+Quote
+
+Author
+
+H2
+
+H2
+
+---
+
+Revision history
+1. v1.0.0 - date
+```
+
+That skeleton is the seed of a reusable article template. The idea is simple:
+decide the structure once, keep the fixed scaffolding identical across posts, and
+spend your writing energy on the content instead of re-inventing the layout.
+This Quarto edition turns the skeleton into a working, documented template and
+adds the pieces the newsletter format did not show: a front-matter block,
+metadata, callouts, a code demo, an equation, and a writing checklist.
+
+## Why a template earns its keep
+
+1. **Lower activation energy.** Opening a pre-structured file is easier than
+   facing a blank page; the first sentence only has to be written once.
+2. **Consistent reader experience.** The quote, the headings, the revision
+   history, and the closing note always appear in the same place.
+3. **Machine-readability.** A fixed header block lets scripts generate covers,
+   tables of contents, archives, and cross-posted HTML automatically.
+4. **Cheap iteration.** Revisions become diffs against a stable structure rather
+   than ad-hoc rewrites.
+
+## Component map
+
+| Component | Purpose | Substack | Quarto |
+|---|---|---|---|
+| `title` | Searchable headline | Title field | YAML `title` |
+| `subtitle` | One-line promise | Subtitle field | YAML `subtitle` |
+| `description` | SEO / preview summary | SEO description | YAML `description` |
+| Quote | Opening hook / epigraph | Blockquote | `>` blockquote |
+| `H2` sections | Main argument structure | Heading 2 | `##` heading |
+| Callouts | Warnings, tips, notes | Text formatting | `:::{.callout-tip}` |
+| Code | Runnable examples | Code block tool | fenced block / executable cell |
+| Math | Equations | Limited support | native LaTeX via MathJax |
+| Revision history | Change log | Manual list | `## Revision history` |
+| Footer links | Where to find you | Buttons | site navbar / footer |
+
+## The Quarto edition template
+
+Copy this into a new `.qmd` file. Everything between the fences is real YAML
+and Markdown that Quarto understands out of the box.
+
+````markdown
+---
+title: "A Clear, Specific Headline"
+subtitle: "One sentence that tells the reader what they will get."
+description: "A short summary for search engines and social previews."
+author: "Igor Kan"
+date: "2026-02-07"
+categories: [Topic, Subtopic]
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+> Quote — Author
+
+## Section One
+
+Open with the problem, the claim, or the story.
+
+## Section Two
+
+Develop the argument with evidence, code, or equations.
+
+::: {.callout-tip}
+## Key takeaway
+A single sentence the reader should remember.
+:::
+
+## Revision history
+
+- v1.0.0 - 2026-02-07
+````
+
+## The Substack edition template
+
+For the newsletter version, the same structure compiles down to the rich-text
+compatible form. Keep a placeholder for anything Substack cannot accept as text
+(polls, buttons, native footnotes) and add it manually after pasting.
+
+````markdown
+# Title
+
+## Subtitle
+
+> Quote — Author
+
+## Section One
+
+...
+
+## Section Two
+
+...
+
+> **Key takeaway:** ...
+
+### Revision history
+
+- v1.0.0 - 2026-02-07
+````
+
+## Worked example: filling the template automatically
+
+The companion script `scripts/fill_template.py` (shown below) takes a title, an
+author, a quote, and two sections, and writes a ready-to-edit `.qmd` file. It
+uses only the standard library, so it runs anywhere.
+
+```python
+from pathlib import Path
+
+TEMPLATE = '''---
+title: "{title}"
+subtitle: "{subtitle}"
+author: "{author}"
+date: "{date}"
+---
+
+> {quote} — {author}
+
+## {h2a}
+
+{topic_a}
+
+## {h2b}
+
+{topic_b}
+
+## Revision history
+
+- v1.0.0 - {date}
+'''
+
+def fill(out_path, **kw):
+    text = TEMPLATE.format(**kw)
+    Path(out_path).write_text(text, encoding="utf-8")
+    return out_path
+
+if __name__ == "__main__":
+    fill("my-new-article.qmd",
+         title="My New Article",
+         subtitle="A worked example of the template",
+         author="Igor Kan",
+         date="2026-02-07",
+         quote="Structure is the kindness a writer shows their future self.",
+         h2a="The Problem",
+         topic_a="Describe what is broken or missing.",
+         h2b="The Method",
+         topic_b="Describe the fix in numbered steps.")
+```
+
+## Why the Quarto edition can carry more
+
+Two things that are awkward in a newsletter editor are routine in Markdown and
+LaTeX. The first is mathematics:
+
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+$$
+
+That is a single Newton–Raphson step. In the Substack version it would have to
+be an image or a plain-text approximation; here it is editable text that renders
+as typeset math. The second is structure: headings, callouts, tables, and code
+fences are all written once and rendered consistently.
+
+## Pre-publish checklist
+
+- [ ] Title states the concrete outcome, not a vague theme.
+- [ ] Subtitle and description are filled in (SEO previews use them).
+- [ ] Every section has a clear takeaway.
+- [ ] Links open in a new tab or are checked for redirects.
+- [ ] Code blocks are copy-pasteable and use the right language tag.
+- [ ] Equations are checked for missing braces.
+- [ ] Revision history updated with the version and date.
+- [ ] A callout highlights the single must-remember point.
+
+## Revision history
+
+- v1.0.0 - 2026-02-07
+
+## Revision history
+
+- v1.0.0 - 2026-02-07
+- Quarto edition — expanded with code, equations, tables, and demos

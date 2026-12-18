@@ -1,0 +1,199 @@
+---
+title: "The Latin Arbitrage: Hacking the Romance Quartet"
+subtitle: "Math, physics, statistics, AI, and the craft of technical writing"
+description: "If you look at a political map of Europe, the borders between Spain, France, Italy, and Portugal are rigid, distinct lines."
+author: "Igor Kan"
+date: "2026-01-26"
+categories: ["Igor Kan"]
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+::: {.callout-note}
+## Originally published on Substack
+This is the Quarto edition of ["The Latin Arbitrage: Hacking the Romance Quartet"](https://igorkan.substack.com/p/the-latin-arbitrage-hacking-the-romance), first published 2026-01-26 on [Igor Kan](https://igorkan.substack.com). It preserves the original essay and adds expanded material—code, equations, tables, and worked examples—that did not fit the newsletter format.
+:::
+
+
+If you look at a political map of Europe, the borders between Spain, France, Italy, and Portugal are rigid, distinct lines. But if you were to look at a map of *language*, those borders would dissolve into a gradient. What we call “French” or “Spanish” are effectively just divergent dialects of a single, ancient ancestor: Vulgar Latin.
+
+This isn’t just a fun historical footnote; it is the single most powerful leverage point in language learning.
+
+If you are a native English speaker, you are already standing on the periphery of this family, peering in. But if you learn just *one* of the Romance languages to a solid intermediate level, you gain a skeleton key that unlocks the other three. This is the art of **Intercomprehension**—learning not by memorizing new words from scratch, but by calculating the “drift” from a common source.
+
+Here is how to hack the Romance Quartet.
+
+## The Strategy: The “Anchor” Language
+
+The biggest mistake polyglot-wannabes make is starting all four languages on Day 1 with equal intensity. That is a recipe for “Portuñol” mush. You cannot triangulate position without a fixed point. You need an **Anchor Language**—a primary reference point that serves as your modern proxy for Latin.
+
+For most people, **Spanish** is the undisputed king of Anchors. Phonetically, it is incredibly pure. It has five simple vowels, and what you see is exactly what you hear. It sits comfortably in the middle of the family tree, sharing the lexical purity of Italian but the grammatical structure of Portuguese.
+
+The strategy is simple: Get your Spanish to a B1/B2 level (conversational). Once you are there, you don’t “start” French or Italian from zero. You simply *modify* your Spanish. You stop treating the new language as foreign and start treating it as Spanish with a weird accent.
+
+## The Phonetic Spectrum
+
+The biggest barrier between these languages isn’t vocabulary—which is about 80% shared—it is the “music.” You can map them on a spectrum of phonetic complexity.
+
+On one end, you have **Spanish and Italian**. These are the “pure” siblings. They love open vowels. Words end clearly in ‘a’, ‘e’, or ‘o’. The rhythm is staccato. If you know Spanish, Italian is essentially just Spanish with a “bouncier” intonation and a few consistent consonant shifts. The Spanish *Playa* becomes the Italian *Spiaggia*; the *Flor* becomes *Fiore*.
+
+In the middle, you have **Portuguese**. On paper, it looks exactly like Spanish. But spoken, it sounds surprisingly like Russian. It is a “stress-timed” language that eats its vowels. The ‘s’ becomes a ‘sh’, the ‘o’ becomes a ‘u’. A simple phrase like *Como está?* is pronounced *Com-shtah*. This is often the hardest adjustment for Spanish speakers, not because the words are different, but because the rhythm is so distinct.
+
+On the far end is **French**, the outlier. French has eroded the ends of words entirely. The Latin *Lupus* (Wolf) became *Lobo* in Spanish but just *Loup* (pronounced “Lou”) in French. When you learn French after Spanish, your job is mostly learning what *not* to pronounce.
+
+## The Intercomprehension Hack
+
+Once you have your Anchor language, you can unlock a skill called Intercomprehension. This is the specific skill of recognizing the Latin root under the “costume” of the specific language.
+
+Try this experiment: Pick up a book in Italian, even if you have never studied it. Read a paragraph. Do not stop to look up words. Just read it out loud. Your brain will panic at first, but then it will catch a word: *Mano* (Hand). *Tempo* (Time). *Amico* (Friend). Suddenly, you will realize you understand about 60% of the text just by “squinting” your ears.
+
+To accelerate this, avoid traditional textbooks that teach you “Hello” and “Goodbye.” Go straight for **Assimil** courses, specifically the bi-directional ones. Use the “Spanish for French Speakers” course. This prevents you from translating back to English. You are triangulating the languages against each other, strengthening the neural pathways between them rather than routing everything through your native tongue.
+
+## The “Nature Method”
+
+For this specific group of languages, the best tools are often the oldest. In the mid-20th century, a series of “Nature Method” books were published that remain the gold standard for comparative learning.
+
+These books are written entirely in the target language. They start with simple pictures and sentences like “The father is in the room,” and gradually evolve into complex novels over 500 pages. Because the plots are often similar across the Italian and French versions, you can read them in parallel. Seeing the cognates side-by-side reinforces the patterns without a single grammar drill.
+
+By learning these languages as a family, you aren’t just memorizing four dictionaries. You are learning the history of Europe, one vowel shift at a time.
+
+## Sources & Recommended Materials
+
+**The “Nature Method” Series**
+
+These are public domain or widely available reprints. They are the most intuitive way to absorb the “Latin Logic.”
+
+- **Italian:** *L’Italiano Secondo Il Metodo Natura* by Arthur Jensen.
+
+- **French:** *Le Français Par La Méthode Nature* by Arthur Jensen.
+
+- **English/Latin:** *Lingua Latina per se Illustrata* by Hans Ørberg (The grandfather of this method).
+
+**Comparative Grammar**
+
+- **The Bible of Polyglots:** *Comparative Grammar of Spanish, Portuguese, Italian and French* by Mikhail Petrunin.
+
+  - *Note:* This is not a casual read. It is a dense, side-by-side comparison of every grammar rule. Essential for the analytical learner.
+
+- **Eurom5:** A project developed by European universities specifically to teach Intercomprehension among Romance languages.
+
+**Audio & Drills**
+
+- **Language Transfer:** The “Complete Spanish” course by Mihalis Eleftheriou. He explicitly teaches the “conversion” method from English/Latin roots.
+
+- **Glossika:** Excellent for “Mass Sentence” training. You can set the source language to Spanish and the target to Italian to train the direct link.
+
+**Vocabulary & Cognates**
+
+**Gabriel Wyner’s “Fluent Forever” Word Lists:** Focuses on the top 625 words which are almost universally shared across the Romance family.
+
+::: {.callout-tip}
+## Expanded in this Quarto edition
+The newsletter essay gave the strategy. This companion adds a comparative
+cognate table, simplified sound-change rules in LaTeX, a computable similarity
+metric with a runnable demo, a week-by-week schedule, and practice exercises.
+:::
+
+## A comparative cognate table
+
+The "80% shared vocabulary" claim is easier to see than to argue. These are
+straightforward Latin reflexes across the four languages:
+
+| Latin | Spanish | Italian | Portuguese | French | English |
+|---|---|---|---|---|---|
+| MANUS | mano | mano | mão | main | hand |
+| TEMPUS | tiempo | tempo | tempo | temps | time |
+| AMICUS | amigo | amico | amigo | ami | friend |
+| NOCTEM | noche | notte | noite | nuit | night |
+| AQUA | agua | acqua | água | eau | water |
+| FOCUS | fuego | fuoco | fogo | feu | fire |
+| FERRUM | hierro | ferro | ferro | fer | iron |
+| FLOREM | flor | fiore | flor | fleur | flower |
+| LUPUS | lobo | lupo | lobo | loup | wolf |
+| LEGERE | leer | leggere | ler | lire | read |
+| VITAM | vida | vita | vida | vie | life |
+
+Notice the pattern: Italian often preserves the Latin consonant skeleton most
+transparently, Spanish and Portuguese voice intervocalic stops, and French
+erodes final syllables until the written word is longer than the spoken one.
+
+## Drift rules, formalized
+
+These are *selected, simplified* correspondences—enough to make the "squint and
+recognize" strategy concrete, not a complete historical phonology:
+
+$$
+\begin{aligned}
+\text{Spanish: } & F\!-\![\text{vowel}] \to h\!-\!: &&
+\text{FOCUS}\to\text{fuego},\ \text{FERRUM}\to\text{hierro},\ \text{FILIUM}\to\text{hijo} \\
+\text{Spanish: } & -T\!-\![\text{intervocalic}] \to -d-: &&
+\text{VITAM}\to\text{vida},\ \text{ROTAM}\to\text{rueda} \\
+\text{Italian: } & -CT- \to -tt-: &&
+\text{NOCTEM}\to\text{notte},\ \text{OCTO}\to\text{otto} \\
+\text{French: } & \text{final consonants drop: } &&
+\text{TEMPUS}\to\text{temps}\ (\text{silent } p,s),\ \text{NOCTEM}\to\text{nuit}\ (\text{silent } t)
+\end{aligned}
+$$
+
+The practical use is prediction: once a learner sees that Spanish `f-` before a
+vowel frequently corresponds to `h-`, words like *hierro* and *hijo* stop
+looking arbitrary.
+
+## A computable notion of intercomprehension
+
+Informally, two words are "the same word wearing different costumes" when their
+character strings are close after simple normalization. One convenient toy
+metric is the normalized similarity
+
+$$
+\operatorname{sim}(a,b) = 1 - \frac{\operatorname{Lev}(a,b)}{\max(|a|,|b|)}
+\approx \operatorname{SequenceMatcher}(a,b)
+$$
+
+where $\operatorname{Lev}$ is Levenshtein distance. It is not a linguistic law;
+it is a fast proxy for how easily a learner can recognize a cognate.
+
+```python
+from difflib import SequenceMatcher
+
+def ratio(a: str, b: str) -> float:
+    return SequenceMatcher(None, a.lower(), b.lower()).ratio()
+
+pairs = [("mano", "mano"), ("tiempo", "tempo"), ("noche", "notte"),
+         ("hierro", "ferro"), ("vida", "vie")]
+for a, b in pairs:
+    print(f"{a:8s} ~ {b:8s}  {ratio(a, b):.2f}")
+```
+
+The full demo, including the whole cognate table, is in
+`scripts/cognate_similarity.py`.
+
+## Week-by-week plan (Spanish as anchor)
+
+| Week | Focus | Deliverable |
+|---|---|---|
+| 1–2 | Spanish phonology + 300 highest-frequency words | Read a short news paragraph aloud |
+| 3–4 | Core verb paradigm (present, preterite, imperfect) | Write a 150-word diary entry |
+| 5–8 | Listening + shadowing; graded readers | Finish one graded reader |
+| 9–12 | Reach conversational B1; introduce Italian via Assimil | Read one Italian paragraph aloud |
+| 13–16 | Triangulate Italian ↔ Spanish; add Portuguese listening | Compare one parallel chapter |
+| 17–20 | Add French, focusing on *what not to pronounce* | Read a French children's book |
+
+## Exercises
+
+1. Cover the Spanish column and predict it from the Latin + the rules above.
+2. Read the Italian column aloud and mark every word that has a Spanish twin.
+3. Compute `ratio()` for two pairs where the written forms diverge but the sound is close (e.g., *noche* / *nuit*). Explain why the metric undervalues them.
+4. Pick a paragraph of Italian and list five words recognized without lookup.
+5. Find one counterexample to a "rule" above; explain what it teaches about exceptions and loanwords.
+
+## Revision history
+
+- v1.0.0 - 01/26/2026
+
+## Revision history
+
+- v1.0.0 -01/26/2026
+- Quarto edition — expanded with code, equations, tables, and demos

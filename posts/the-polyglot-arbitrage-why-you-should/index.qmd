@@ -1,0 +1,230 @@
+---
+title: "The Polyglot Arbitrage: Why You Should Learn Chinese, Japanese, and Korean Simultaneously"
+subtitle: "Math, physics, statistics, AI, and the craft of technical writing"
+description: "To the uninitiated, the idea of learning Mandarin, Japanese, and Korean at the same time sounds like a recipe for a nervous breakdown."
+author: "Igor Kan"
+date: "2026-01-26"
+categories: ["Igor Kan"]
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+::: {.callout-note}
+## Originally published on Substack
+This is the Quarto edition of ["The Polyglot Arbitrage: Why You Should Learn Chinese, Japanese, and Korean Simultaneously"](https://igorkan.substack.com/p/the-polyglot-arbitrage-why-you-should), first published 2026-01-26 on [Igor Kan](https://igorkan.substack.com). It preserves the original essay and adds expanded material—code, equations, tables, and worked examples—that did not fit the newsletter format.
+:::
+
+
+To the uninitiated, the idea of learning Mandarin, Japanese, and Korean at the same time sounds like a recipe for a nervous breakdown. We are talking about three distinct grammar systems, three different writing scripts, and enough politeness levels to paralyze a diplomat. Conventional wisdom suggests you should pick one, master it over a decade, and only then consider moving to the next.
+
+Conventional wisdom is wrong.
+
+If you treat these three languages as separate entities, you are leaving massive efficiency gains on the table. The truth is that Mandarin, Japanese, and Korean (CJK) are not strangers; they are cousins who borrowed the same dictionary 1,500 years ago. By understanding the invisible backbone they share—the Chinese characters—you can create a “polyglot discount,” where every hour studied in one language buys you distinct progress in the other two.
+
+## The Source Code: Hanzi, Kanji, and Hanja
+
+The single biggest mistake learners make is ignoring the shared DNA. Approximately 60% of Korean vocabulary and a massive portion of Japanese vocabulary are “Sino-Xenic,” meaning they originate directly from ancient Chinese. If you learn these languages in isolation, you are essentially memorizing the word for “University” three separate times.
+
+The smarter approach is to view the Chinese character (Hanzi/Kanji/Hanja) as the source code and the spoken languages as different interfaces.
+
+Before you ever worry about conjugation or sentence order, you should ground yourself in the characters. Learn the 214 Kangxi Radicals—the Lego bricks of the writing system. Once you understand that the three droplets of water on the left side of a character (氵) always denote liquid, you unlock a superpower. You will instinctively know that 汉 (Chinese), 海 (Ocean), and 汗 (Sweat) are thematically linked across all three cultures.
+
+I recommend using the “Heisig Method” here: assign a single English keyword to a character before worrying about how to pronounce it in three different tongues. For example, take the character **学**. Secure the meaning—”Learning”—in your mind first. Once that mental hook is established, hanging the phonetic tags on it (Mandarin *Xué*, Japanese *Gaku*, Korean *Hak*) becomes a trivial exercise in association rather than a brute-force memory test.
+
+## The Phonetic Matrix
+
+Once you stop looking at the words as random sounds and start seeing them as evolved data, you notice patterns. The pronunciations didn’t shift randomly over the centuries; they followed consistent rules. This is where the “discount” kicks in.
+
+If you know the Mandarin pronunciation of a word, you can often triangulate the Korean and Japanese sounds with startling accuracy. There is the “M Rule,” for instance: words that start with “M” in Mandarin almost always retain that “M” across the board. The word for “Horse” is *Ma* in Mandarin, *Ma* in Japanese, and *Ma* in Korean. The word for “Gate” is *Men*, *Mon*, and *Mun*.
+
+Even the more complex shifts are predictable. Mandarin words starting with “G” or “K” tend to stay hard in their neighbors. The character for “Country” (国) is *Guo* in Beijing, *Koku* in Tokyo, and *Guk* in Seoul. Once you internalize these shifts—like the tendency for Mandarin “X” sounds to harden into “K” or “H” in Korean—you aren’t guessing anymore. You are predicting.
+
+## The Hollywood Hack: Mnemonics as Compression Algorithms
+
+If you attempt to memorize 3,000 characters and their pronunciations in three languages by rote repetition, you will fail. The human brain is terrible at retaining abstract data like “Tone 2” or “Stroke 12,” but it is evolutionarily wired to remember spatial layouts, faces, and violent action. To survive the data deluge of CJK, you must stop acting like a student and start acting like a movie director.
+
+This approach is often called the **Hanzi Movie Method** or the **Marilyn Method**. It is essentially a compression algorithm for your brain.
+
+The core concept is simple: you assign a concrete “Actor” to the initial sound of a syllable, a “Set” (location) to the final sound, and a “Special Effect” to the tone.
+
+Let’s look at the Mandarin syllable “Ming” (as in *Míng*, meaning “Bright”). Abstractly, remembering that *Míng* is rising tone is difficult. But using the Marilyn Method, “M” becomes **Marilyn Monroe**. The “-ing” sound becomes your backyard **Swing**. The Rising Tone (Tone 2) becomes a specific action, like setting something on **Fire**.
+
+Suddenly, the word isn’t a sound; it’s a scene. You visualize Marilyn Monroe sitting on your backyard swing, and suddenly she bursts into flames. It is absurd, violent, and impossible to forget. When you see the character 明 (Bright), you don’t think “Initial M, Final ing, Tone 2.” You just see burning Marilyn.
+
+Here is where the “Parallel Polyglot” magic happens. Because of those phonetic shifts we discussed earlier—the “M-Rule”—you can often recycle the cast of your movie.
+
+Since the character for “Bright” (明) starts with an “M” in Mandarin (*Míng*), Japanese (*Mei*), and Korean (*Myung*), **Marilyn Monroe** gets to star in all three films. You don’t need to find a new actor for every language. You simply move Marilyn to a new set.
+
+- **Mandarin:** Marilyn on a **Sw**ing (M-ing).
+
+- **Japanese:** Marilyn in a **Bay** (M-ei).
+
+- **Korean:** Marilyn in a **Lung** (M-yung).
+
+By keeping the Actor constant across the languages, you reinforce the shared etymology. You aren’t just memorizing three random sounds; you are tracking the migration of a single phonetic ancestor across geography. Marilyn becomes the thread that ties the three languages together.
+
+This applies to meaning as well. When you break a character down into its components—a strategy popularized by James Heisig—you create a “story primitive” that bypasses translation. Take the character for “Rest” (休). It is composed of the radical for “Person” (人) and “Tree” (木). Whether you call it *Xiū* (Mandarin), *Yasumu* (Japanese), or *Hyu* (Korean), the mnemonic is universal: **A person leaning against a tree to rest.**
+
+You effectively create a “Meta-Language” of images in your mind. The image is the source of truth; the Mandarin, Japanese, and Korean words are just different file formats for exporting that image to the world.
+
+## Frictionless Input: The Digital Environment
+
+To survive this parallel study, your digital environment needs to be set up for speed. You cannot afford to fumble with keyboards.
+
+For Japanese, you must resist the temptation to use the standard QWERTY romanization layout on your phone. Japanese natives don’t type that way; they use the “12-Key Flick” input (Godan). It looks like a 3x4 numerical grid. You touch a character like “A” and flick your thumb left, up, or down to get “I”, “U”, “E”, or “O.” It feels awkward for two days, and then it becomes faster than thought. It also forces your brain to map the Kana chart spatially, reinforcing the vowel structure.
+
+For Korean, the “2-Set” (Du-beolsik) layout is a marvel of logic. The keyboard is split perfectly down the middle: all consonants are on the left hand, and all vowels are on the right. Do not buy stickers for your laptop. Force yourself to touch-type blindly from day one. Because of the distinct left-right rhythm, you can achieve touch-typing fluency in Korean in a single afternoon.
+
+For Mandarin, configure your input method to display Traditional characters even if you are typing in Simplified Pinyin. It’s a low-effort way to get exposure to the complex forms (like 學) while typing the simpler ones (like xue), bridging the gap between Taiwan/Hong Kong usage and Mainland usage without extra study time.
+
+## The Sandwich Method
+
+Finally, you need a strategy to manage the workload. I call this “Laddering.”
+
+Once you reach an intermediate level in one language (usually English speakers start with Mandarin), stop using English materials to learn the others. Buy a Japanese textbook written for Chinese speakers.
+
+This is the ultimate hack. A Japanese textbook for English speakers will waste hundreds of pages explaining what a “Kanji” is and why “Telephone” is written with the symbols for “Lightning” and “Talk.” A Japanese textbook for Chinese speakers skips all of that because the reader already knows the characters. It focuses purely on the differences in grammar and pronunciation. You are essentially cutting the curriculum in half.
+
+In your daily routine, try “sandwiching” your topics. If the theme of the week is “Family,” don’t study random words. Learn the character for “Mother” (母) on Monday. Learn the Japanese native reading (*Haha*) on Tuesday. Learn the Korean Sino-reading (*Mo*) on Wednesday. By Thursday, write a diary entry using that concept across all three.
+
+You aren’t learning three languages in isolation. You are downloading the operating system of the East Asian sphere. It is a steep climb at the start, but the view from the top—where you can navigate signs in Shanghai, menus in Tokyo, and news in Seoul with a single dataset—is unmatched.
+
+::: {.callout-tip}
+## Expanded in this Quarto edition
+This companion adds a Sino-Xenic reading matrix, a radical breakdown table, a
+formal tone/reading mapping, a runnable mnemonic-and-matrix demo, input-layout
+reference tables, and a weekly "sandwich" schedule.
+:::
+
+## The Sino-Xenic reading matrix
+
+The essay's central claim is that the character is the source code and each
+spoken language is an interface. The matrix below shows the shared readings
+alongside the modern reflexes (approximate; Japanese kanji also have native
+*kun* readings):
+
+| Character | Meaning | Mandarin | Japanese (on) | Korean (Sino) |
+|---|---|---|---|---|
+| 学 / 學 | learn | xué | gaku | hak |
+| 明 | bright | míng | mei / myō | myeong |
+| 国 / 國 | country | guó | koku | guk |
+| 馬 | horse | mǎ | ma / ba | ma |
+| 門 | gate | mén | mon | mun |
+| 水 | water | shuǐ | sui | su |
+| 火 | fire | huǒ | ka | hwa |
+| 山 | mountain | shān | san | san |
+| 人 | person | rén | jin / nin | in |
+| 日 | sun | rì | nichi / jitsu | il |
+| 月 | moon | yuè | getsu / gatsu | wol |
+| 休 | rest | xiū | kyū | hyu |
+
+## Radical breakdown: the water radical 氵
+
+The essay's example of 氵 ("always denotes liquid") is worth tabulating because
+it turns character study into pattern recognition:
+
+| Character | Pinyin | Meaning | Why the radical fits |
+|---|---|---|---|
+| 汉 / 漢 | hàn | Chinese (Han) | historical name; water radical |
+| 海 | hǎi | sea / ocean | literally the water-body |
+| 汗 | hàn | sweat | body water |
+| 河 | hé | river | flowing water |
+| 湖 | hú | lake | still water |
+| 洗 | xǐ | to wash | water action |
+| 游 | yóu | to swim / travel | water motion |
+| 酒 | jiǔ | alcohol / liquor | liquid |
+| 泪 / 淚 | lèi | tears | water from the eye |
+
+## From Middle Chinese to the modern interfaces
+
+Sino-Xenic readings are borrowings of Middle Chinese, so the correspondences are
+systematic rather than random. A classic regularity is the Mandarin tone split,
+conditioned by the voicing of the Middle Chinese initial:
+
+$$
+\operatorname{tone}_{\text{Mand}}(c) =
+\begin{cases}
+1 & c \text{ is level (平) with a voiceless initial} \\
+2 & c \text{ is level (平) with a voiced initial} \\
+3 & c \text{ is rising (上)} \\
+4 & c \text{ is departing (去)}
+\end{cases}
+$$
+
+Entering-tone (入) syllables are redistributed across the four modern tones in
+Mandarin, which is why they must be memorized individually. The "M rule" from
+the essay is a mnemonic slice of a broader correspondence: labial initials are
+remarkably stable across the family (馬 mǎ / ma / ma; 門 mén / mon / mun).
+
+### The "polyglot discount"
+
+Let $S$ be the number of shared characters you learn, and let $\epsilon$ be the
+extra review cost per shared item for each additional language. Learning the
+three languages separately costs roughly $3S$ units of study; learning them as
+one shared dataset plus per-language review costs $S + 3\epsilon$. The saving is
+
+$$
+\Delta = (3S) - (S + 3\epsilon) = 2S - 3\epsilon,
+$$
+
+which is positive whenever $S > \tfrac{3}{2}\epsilon$. That is the quantitative
+version of the essay's "every hour buys progress in the other two."
+
+## Runnable demo: the phonetic matrix and a mnemonic scene
+
+`scripts/cjk_phonetic_matrix.py` stores the matrix above and builds a sample
+"scene" from an initial-actor, a final-set, and a tone-effect:
+
+```python
+ACTORS = {"m": "Marilyn Monroe", "g": "Gandalf", "k": "Kafka", ...}
+SETS = {"ing": "swing", "ei": "bay", "eong": "lung", ...}
+TONES = {"2": "bursting into flames", ...}
+
+def scene(reading: str, tone: str = "2") -> str:
+    lo = reading.lower()
+    actor = next((a for k, a in ACTORS.items() if lo.startswith(k)), "a mystery figure")
+    setting = next((s for k, s in SETS.items() if k in lo), "an empty room")
+    return f"{actor} in {setting}, {TONES[tone]}"
+```
+
+Run it with `python scripts/cjk_phonetic_matrix.py`. The value is not the toy
+mapping itself but the structure: one actor, many sets, one scene per character.
+
+## Input layouts
+
+| Language | Recommended input | Key idea |
+|---|---|---|
+| Japanese | 12-key flick (on phones) | 3×4 grid + four flick directions; maps the kana chart spatially |
+| Korean | 2-set (Dubeolsik) | consonants left hand, vowels right hand; blind touch-typing |
+| Mandarin | Pinyin IME + Traditional output | type simplified pinyin, display traditional forms (學) for extra exposure |
+
+## Weekly "sandwich" schedule
+
+| Day | Task |
+|---|---|
+| Mon | Learn the shared character and its Mandarin reading (e.g., 母 mǔ) |
+| Tue | Add the Japanese reading and one word (はは, *haha*) |
+| Wed | Add the Korean Sino-reading and one word (모, *mo*) |
+| Thu | Write a short diary entry using the concept in all three |
+| Fri | Review with flashcards (character → three readings) |
+| Sat | Read a short parallel text; highlight the week's characters |
+| Sun | Rest or light review only |
+
+## Pitfalls checklist
+
+- [ ] Do not study three disconnected vocabulary lists; anchor on characters.
+- [ ] Do not ignore tone-split patterns; they explain many reading differences.
+- [ ] Do not rely on romaji/QWERTY layouts long-term; switch early.
+- [ ] Do not memorize a character without its component story; build the image.
+- [ ] Do not skip native (*kun*) readings in Japanese—they coexist with Sino readings.
+
+## Revision history
+
+- v1.0.0 - 01/26/2026
+
+## Revision history
+
+- v1.0.0 - 01/26/2026
+- Quarto edition — expanded with code, equations, tables, and demos

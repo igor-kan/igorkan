@@ -1,0 +1,264 @@
+---
+title: "Mastering the Markdown-to-Substack Pipeline: A Technical Guide"
+subtitle: "Math, physics, statistics, AI, and the craft of technical writing"
+description: "Substack has become the go-to platform for independent newsletters, but for technical writers, it presents a significant hurdle: the editor is not Markdown-native."
+author: "Igor Kan"
+date: "2026-01-26"
+categories: ["productivity", "writing", "substack", "code", "automation"]
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+::: {.callout-note}
+## Originally published on Substack
+This is the Quarto edition of ["Mastering the Markdown-to-Substack Pipeline: A Technical Guide"](https://igorkan.substack.com/p/mastering-the-markdown-to-substack), first published 2026-01-26 on [Igor Kan](https://igorkan.substack.com). It preserves the original essay and adds expanded material—code, equations, tables, and worked examples—that did not fit the newsletter format.
+:::
+
+
+Substack has become the go-to platform for independent newsletters, but for technical writers, it presents a significant hurdle: the editor is not Markdown-native. While it supports basic shortcuts, complex elements like nested lists, HTML-heavy tables, and specific formatting often break upon pasting. This guide provides a robust, script-based workflow to ensure your technical articles remain accurate and professional without the manual headache.
+
+## The Core Challenge: Rich Text vs. Markdown
+
+The fundamental issue is that Substack uses a **Rich Text Editor (RTE)**. When you paste raw Markdown, the editor tries to interpret the syntax on the fly. While this works for simple bolding or italics, it often fails when encountering the structural complexity of a technical draft.
+
+To solve this, we use **Pandoc** as a translation bridge. By converting your Markdown into a clean, semantic HTML structure first, we “pre-format” the content into a language the Substack editor understands much more effectively than raw text.
+
+## The Conversion Strategy
+
+The most reliable method for moving a technical draft into Substack follows a three-stage pipeline:
+
+1.  **Sanitization:** Preparing the Markdown file to ensure all structural elements—like blockquotes and code spans—are standardized and ready for translation.
+
+2.  **HTML Transformation:** Leveraging Pandoc to turn the logic of your Markdown (the hierarchy of headers and lists) into a clean HTML body.
+
+3.  **The Browser Handshake:** Instead of copying code, you open the rendered HTML in a web browser. This allows the browser’s rendering engine to “prime” the content, ensuring that when you copy-paste, the Rich Text metadata remains intact for the Substack editor.
+
+## The Automation Script
+
+The following Python script automates the heavy lifting. It uses the `pypandoc` library to invoke Pandoc and includes regex-based post-processing to fix common Substack formatting glitches, specifically targeting the removal of unnecessary CSS classes that can sometimes cause the editor to override your newsletter’s global theme.
+
+    import pypandoc
+    import re
+
+    def generate_substack_html(input_md, output_html):
+        """
+        Converts Markdown to Substack-optimized HTML.
+        """
+        with open(input_md, 'r', encoding='utf-8') as f:
+            text = f.read()
+
+        # Step 1: Standardize delimiters
+        # We ensure the text is clean of any stray formatting characters 
+        # that might interfere with the Pandoc parser.
+        text = text.strip()
+
+        # Step 2: Convert to HTML using GitHub Flavored Markdown (GFM)
+        # GFM ensures that structural elements are handled with modern standards.
+        html = pypandoc.convert_text(text, 'html', format='gfm')
+
+        # Step 3: Strip CSS classes 
+        # This ensures Substack applies its own native theme to your headers.
+        clean_html = re.sub(r' class=".*?"', '', html)
+
+        with open(output_html, 'w', encoding='utf-8') as f:
+            f.write(clean_html)
+        
+        print(f"File '{output_html}' is ready. Open in a browser to copy-paste.")
+
+    if __name__ == "__main__":
+        generate_substack_html('draft.md', 'upload_me.html')
+
+## Handling Specialized Elements
+
+### Clean Code Integration
+
+Substack’s native code block tool is functional, but it can be finicky with indentation when pasted directly from a text editor. By using the HTML intermediate step, the script preserves the `pre` and `code` tags. Once pasted into Substack, the editor generally recognizes these blocks and applies its syntax highlighting automatically. If a block looks off, you can simply highlight it and toggle the “Code Block” option in the Substack toolbar.
+
+### The Footnote Transition
+
+Standard Markdown footnotes use a specific syntax that Substack’s database doesn’t natively “import” via copy-paste. In this workflow, footnotes will appear as superscript numbers. To ensure the best reader experience, it is recommended to replace these placeholders with Substack’s native footnote tool (**Cmd + Alt + F**). This ensures they remain interactive on mobile devices and within the Substack app.
+
+### Interactive and Media Elements
+
+It is important to remember that interactive elements like **Polls, Audio embeds, and Buttons** are database-driven objects unique to the Substack platform. They cannot be “coded” into a Markdown file. A professional workflow involves leaving a placeholder in your Markdown draft—such as “INSERT POLL HERE”—and then manually adding the element using the Substack “Insert” menu once the primary text has been pasted.
+
+## Final Quality Checklist
+
+- **Review Headers:** Ensure your H1 and H2 tags translated correctly; Substack only supports two levels of heading hierarchy.
+
+- **Verify Links:** Click through a few links in the draft to ensure the URL redirects are active.
+
+- **Check Lists:** Ensure nested bullet points maintained their indentation levels during the paste.
+
+- **Media Check:** Re-upload local images directly to Substack to ensure they are properly hosted on their global Content Delivery Network (CDN).
+
+By following this “HTML-Intermediate” workflow, you significantly reduce the time spent fixing broken formatting and mangled structures, allowing you to focus entirely on the quality of your technical writing.
+
+::: {.callout-tip}
+## Expanded in this Quarto edition
+This section turns the guide into a complete, repeatable pipeline: a full
+production script, a Markdown-to-Substack handling matrix, a note on where LaTeX
+fits, a troubleshooting table, and a runnable companion demo in `scripts/`.
+:::
+
+## The pipeline at a glance
+
+| Stage | Input | Tool | Output | Failure mode it prevents |
+|---|---|---|---|---|
+| 1. Sanitization | `.md` draft | Python / regex | normalized Markdown | stray delimiters breaking Pandoc |
+| 2. HTML transformation | normalized Markdown | Pandoc (`gfm` → `html`) | semantic HTML | mangled nesting in the RTE |
+| 3. Browser handshake | HTML file | browser render + copy | clipboard rich text | lost list/table metadata |
+| 4. Repair pass | pasted draft | manual touch-up | publishable post | broken code blocks, footnotes |
+
+The key insight is unchanged: never paste raw Markdown into the Substack
+editor. Always paste *rendered HTML* so the browser, not the editor's ad-hoc
+Markdown parser, decides the structure.
+
+## Production-ready script
+
+The original script has three good ideas: strip the input, convert with Pandoc
+using GitHub Flavored Markdown, and remove `class="..."` attributes so Substack
+applies its own theme. The version below extends it with CLI arguments, batch
+mode, safer class stripping (the original `class=".*?"` can swallow across
+quotes), and an optional footnote placeholders pass.
+
+```python
+#!/usr/bin/env python3
+"""Convert Markdown drafts into Substack-friendly HTML.
+
+Usage:
+    python md_to_substack.py draft.md -o upload_me.html
+"""
+from pathlib import Path
+import argparse
+import re
+
+try:
+    import pypandoc
+except ImportError:  # fallback lets the demo run without pypandoc installed
+    pypandoc = None
+
+CLASS_ATTR = re.compile(r'\s+class="[^"]*"')
+FOOTNOTE_REF = re.compile(r'\[\^(\d+|[A-Za-z0-9_-]+)\]')
+FOOTNOTE_DEF = re.compile(r'(?m)^\[\^(\d+|[A-Za-z0-9_-]+)\]:\s*(.+)$')
+
+def sanitize_markdown(text: str) -> str:
+    text = text.replace('\r\n', '\n').strip()
+    # remove stray zero-width and BOM characters
+    text = text.replace('\u200b', '').replace('\ufeff', '')
+    # collapse triple+ blank lines
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    return text + '\n'
+
+def extract_footnotes(text: str):
+    notes = dict(FOOTNOTE_DEF.findall(text))
+    body = FOOTNOTE_DEF.sub('', text)
+    return body, notes
+
+def convert(text: str) -> str:
+    if pypandoc is not None:
+        html = pypandoc.convert_text(text, 'html', format='gfm')
+    else:
+        # minimal fallback so the demo works without Pandoc installed
+        html = '<p>' + text.replace('&', '&amp;').replace('<', '&lt;') + '</p>'
+    return CLASS_ATTR.sub('', html)
+
+def convert_file(src: str, dst: str) -> int:
+    raw = Path(src).read_text(encoding='utf-8')
+    body, notes = extract_footnotes(sanitize_markdown(raw))
+    html = convert(body)
+    # surface footnote definitions as a placeholder block for manual insertion
+    if notes:
+        items = ''.join(f'<li id="fn{n}">{v}</li>' for n, v in notes.items())
+        html += f'<section class="footnotes"><ol>{items}</ol></section>'
+    Path(dst).write_text(html, encoding='utf-8')
+    print(f"Wrote {dst} ({len(html)} bytes). Open in a browser to copy-paste.")
+    return len(html)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('inputs', nargs='+')
+    ap.add_argument('-o', '--output', default=None)
+    args = ap.parse_args()
+    for i, src in enumerate(args.inputs):
+        dst = args.output if args.output and len(args.inputs) == 1 else \
+              str(Path(src).with_suffix('.substack.html'))
+        convert_file(src, dst)
+
+if __name__ == '__main__':
+    main()
+```
+
+The script is included at `scripts/md_to_substack.py`, with a sample draft at
+`scripts/demo_draft.md` so you can run it immediately:
+
+```bash
+python scripts/md_to_substack.py scripts/demo_draft.md -o upload_me.html
+```
+
+## Handling matrix: what survives the paste
+
+| Markdown element | Pandoc HTML | Substack RTE behaviour | Recommendation |
+|---|---|---|---|
+| `#` / `##` headings | `<h1>` / `<h2>` | Only two heading levels exist | Keep to two levels |
+| `-` / `1.` lists | `<ul>` / `<ol>` | Nested lists usually survive via HTML paste | Verify indentation |
+| `> quote` | `<blockquote>` | Supported | Safe |
+| Pipe tables | `<table>` | Renders as HTML table, not native | Acceptable; avoid for mobile-heavy posts |
+| Inline code | `<code>` | Recognised, may re-style | Toggle code block if needed |
+| Fenced code | `<pre><code>` | Pastes as code block | Check indentation |
+| Footnoted `[^1]` | footnote HTML | Not imported as native footnote | Replace with `Cmd+Alt+F` |
+| LaTeX `$...$` | literal text | Not rendered as math | Use an image, or publish the Quarto edition |
+| Polls/buttons/audio | n/a | Database objects only | Leave a placeholder, insert manually |
+
+The LaTeX row is the reason this Quarto companion exists. Math is first-class
+here:
+
+$$
+\frac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u
+$$
+
+and in the newsletter it would have to be exported as an image or rewritten in
+words.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Headings lose styling after paste | Pasted raw Markdown instead of HTML | Paste from the rendered `.html` file |
+| Code block indentation collapses | Tabs mixed with spaces | Normalize to spaces; re-paste in code mode |
+| Tables appear as plain text | Editor stripped pasted table | Wrap content in an HTML paste; or use a list |
+| Footnote markers become `[^1]` | Substack does not import definitions | Delete markers, insert native footnotes |
+| Images show as local paths | Local files are not uploaded | Re-upload images in Substack (CDN) |
+
+## A lightweight QA pass
+
+Before publishing, run a few cheap checks on the generated HTML:
+
+```python
+import re
+
+def qa_checks(html: str):
+    problems = []
+    if re.search(r'<script\b', html, re.I):
+        problems.append('script tag found (strip it)')
+    if re.search(r'class="', html):
+        problems.append('CSS classes still present')
+    if html.count('<table') != html.count('</table>'):
+        problems.append('unbalanced table tags')
+    if html.count('<ul') != html.count('</ul>'):
+        problems.append('unbalanced list tags')
+    return problems or ['ok']
+```
+
+Add it to the end of `convert_file` to fail loudly on malformed output.
+
+## Revision history
+
+- v1.0.0 - 01/26/2026
+
+## Revision history
+
+- v1.0.0 - 01/26/2026
+- Quarto edition — expanded with code, equations, tables, and demos

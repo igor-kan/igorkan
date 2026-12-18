@@ -1,0 +1,173 @@
+---
+title: "Stop Juggling Tabs: How to Harvest Every Free AI Credit You’re Owed"
+subtitle: "Math, physics, statistics, AI, and the craft of technical writing"
+description: "You have been in the middle of deep research on Perplexity or a vibe coding sprint on Claude for an hour when the “Free Limit Reached” or—ostensibly even worse—“You are out of free messages until 4:00 AM” banner appears."
+author: "Igor Kan"
+date: "2026-01-26"
+categories: ["web app", "software", "ai", "lifehack", "generative ai", "website"]
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+::: {.callout-note}
+## Originally published on Substack
+This is the Quarto edition of ["Stop Juggling Tabs: How to Harvest Every Free AI Credit You’re Owed"](https://igorkan.substack.com/p/stop-juggling-tabs-how-to-harvest), first published 2026-01-26 on [Igor Kan](https://igorkan.substack.com). It preserves the original essay and adds expanded material—code, equations, tables, and worked examples—that did not fit the newsletter format.
+:::
+
+
+You have been in the middle of deep research on **Perplexity** or a vibe coding sprint on Claude for an hour when the “Free Limit Reached” or—ostensibly even worse—“You are out of free messages until 4:00 AM” banner appears. You jump from **ChatGPT** through **Gemini** to **Kimi K2** only to repeat the vicious cycle once you log in to a different account. You can’t remember where you left off; you are drowning in the sea of browser windows and tabs. On one account, you reached the limit in 5 minutes; on another, you missed the window altogether. Any normal, rational person would have rationed their AI usage or simply subscribed a long time ago, but that is not you. You want to squeeze every bit of compute out of your free plans or trials and don’t want to give a penny to the tech giants. If that’s you, I might have just found a cure for your disease.
+
+In 2026, AI “free messages” are the new digital life hack. It is a lifestyle. **AI-Refuel** is the high-efficiency cockpit designed to help you harvest that currency without the mental overhead.
+
+## The AI “Fuel Gauge”
+
+Most AI services treat their limits like a secret. AI-Refuel treats them like a resource. Our dashboard features a **Fuel Gauge UI** that transitions from green to red as you approach your limit. Instead of guessing, you’ll know exactly how much “fuel” you have left across ChatGPT, Claude, Gemini, and Midjourney.
+
+## Mastering the “Sybil” Strategy
+
+The most advanced power users don’t just use one account; they use several. AI-Refuel’s **Identity Mapping** allows you to track multiple profiles (Personal, Work, Side-Project) in parallel.
+
+- **Smart Routing:** The app proactively suggests your next move: *“Claude Personal is empty. Use Gemini Pro 1.5 (Account 2) – it just reset!”*
+
+- **The “Free-Max” Checklist:** A daily to-do list ensures you never leave free daily credits (like those on Leonardo.ai or Perplexity) on the table.
+
+## Never Lose Your Thread
+
+The biggest cost of switching tools isn’t the limit—it’s the **context loss**. AI-Refuel includes **Session Memory**, a lightweight note-taking field for every tool. When your Claude limit hits, jot down your last prompt, and it will be waiting for you the second your reset timer hits zero.
+
+::: {.callout-warning}
+## Responsible-use note
+Track only accounts you legitimately control (personal, work, side-project),
+and follow each provider's terms of service. This archive is about measuring and
+planning your *own* legitimate quotas—not about evading limits or creating fake
+accounts.
+:::
+
+::: {.callout-tip}
+## Expanded in this Quarto edition
+This companion adds a small system design for AI-Refuel: reset-window models in
+LaTeX, a runnable Fuel Gauge / Smart Routing demo, a Session Memory schema, and
+a daily "Free-Max" routine.
+:::
+
+## What AI-Refuel actually tracks
+
+The newsletter described the *feeling* of juggling tabs. The engineering view is
+a small resource tracker. Each account has a limit $L_i$, a usage count $u_i$,
+and a reset policy. The "fuel gauge" is simply the remaining fraction:
+
+$$
+g_i(t) = 100 \cdot \frac{L_i - u_i(t)}{L_i} \quad [\%]
+$$
+
+and Smart Routing picks the best next account by a score that prefers both more
+remaining fuel and an earlier reset:
+
+$$
+S_i(t) = w_f \frac{L_i - u_i(t)}{L_i} + w_r \cdot \frac{1}{1 + (t^{\text{reset}}_i - t)/\tau}
+$$
+
+with weights $w_f + w_r = 1$ and a time constant $\tau$. The original interface
+speaks in green-to-red gauges; the formula is just the same idea made explicit.
+
+## Two reset models
+
+Most free tiers fall into one of two patterns:
+
+**Fixed-point reset** — usage clears at a wall-clock boundary $T_{\text{day}}$:
+
+$$
+u_i(t) = 0 \quad \text{at} \quad t = \left\lceil \frac{t}{T_{\text{day}}} \right\rceil T_{\text{day}}
+$$
+
+**Sliding window** — usage clears only $W$ time units after the *first* message
+in the block:
+
+$$
+t^{\text{reset}}_i = t^{\text{first}}_i + W
+$$
+
+The sliding model is why "it resets at 4:00 AM" is only half the story: the
+clock genuinely depends on when you started using the service.
+
+## Runnable demo
+
+`scripts/fuel_gauge.py` models both reset types and implements the routing
+score. A trimmed excerpt:
+
+```python
+def smart_route(accounts, now):
+    def score(a):
+        frac = a.remaining(now) / a.limit
+        wait = max(0.0, (a.reset_at(now) - now).total_seconds())
+        return (frac, -wait)  # most remaining, then soonest reset
+    live = [a for a in accounts if a.remaining(now) > 0]
+    return max(live, key=score) if live else None
+```
+
+Running it prints a gauge for each account and the next best route, e.g.:
+
+```text
+Claude   Personal   gauge=  0.0% reset=12:00
+Gemini   Account 2  gauge= 80.0% reset=13:00
+ChatGPT  Personal   gauge= 12.5% reset=08:00
+Smart route -> Gemini / Account 2
+```
+
+## Session Memory schema
+
+The "never lose your thread" feature is a small JSON object per tool:
+
+```json
+{
+  "service": "claude",
+  "account": "Personal",
+  "last_prompt": "Outline the proof of Cauchy-Schwarz...",
+  "next_step": "Check the equality condition",
+  "updated_at": "2026-01-26T09:14:00Z",
+  "reset_at": "2026-01-26T12:00:00Z"
+}
+```
+
+The UI only needs to show `last_prompt` and `next_step` next to the countdown,
+which is enough to resume context after a limit switch.
+
+## Free-Max daily checklist
+
+| Period | Action |
+|---|---|
+| Morning | Check which subscriptions reset today; note the earliest reset |
+| Before a deep task | Pick the account with the highest gauge *and* enough window for the task |
+| On hitting a limit | Save `last_prompt` and `next_step` to Session Memory |
+| Midday | Use one daily-credit service (e.g., search or image credits) |
+| Evening | Clear the Free-Max checklist items that expire today |
+| Weekly | Review which tier was actually worth using; drop unused tabs |
+
+## Multi-profile tracking matrix
+
+| Service | Personal | Work | Side-project | Notes |
+|---|---|---|---|---|
+| Chat assistant A | ✅ | ✅ | — | sliding window |
+| Chat assistant B | ✅ | — | ✅ | fixed daily reset |
+| Long-context model | — | ✅ | — | large context; track tokens |
+| Image/creative tool | ✅ | — | — | daily credits reset at midnight |
+
+## Design checklist
+
+- [ ] Every gauge reads from one source of truth (no stale local counters).
+- [ ] Reset timers use the server clock, not the browser clock.
+- [ ] Sliding windows store the timestamp of the *first* message.
+- [ ] Session Memory is opt-in and stored locally or encrypted.
+- [ ] Respect each provider's terms; do not automate limit circumvention.
+- [ ] Show a plain "next best tool" recommendation instead of raw telemetry.
+
+## Revision history
+
+- v1.0.0 - 01/25/2026
+
+## Revision history
+
+- v1.0.0 - 01/25/2026
+- Quarto edition — expanded with code, equations, tables, and demos
