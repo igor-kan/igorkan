@@ -1,0 +1,22 @@
+[
+  {
+    "listing": "/index.html",
+    "items": [
+      "/posts/my-2026-substack-template/index.html",
+      "/posts/mastering-the-markdown-to-substack/index.html",
+      "/posts/stop-juggling-tabs-how-to-harvest/index.html",
+      "/posts/the-latin-arbitrage-hacking-the-romance/index.html",
+      "/posts/the-polyglot-arbitrage-why-you-should/index.html"
+    ]
+  },
+  {
+    "listing": "/posts/index.html",
+    "items": [
+      "/posts/my-2026-substack-template/index.html",
+      "/posts/mastering-the-markdown-to-substack/index.html",
+      "/posts/stop-juggling-tabs-how-to-harvest/index.html",
+      "/posts/the-latin-arbitrage-hacking-the-romance/index.html",
+      "/posts/the-polyglot-arbitrage-why-you-should/index.html"
+    ]
+  }
+]
